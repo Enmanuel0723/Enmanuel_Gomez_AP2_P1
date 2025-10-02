@@ -9,4 +9,5 @@ interface EntradaHuacalRepository {
     suspend fun upsert(entrada: EntradaHuacal): Int
     suspend fun delete(id: Int)
     fun observeByNombres(nombres: String): Flow<List<EntradaHuacal>>
+    suspend fun existeNombreCliente(nombres: String, id: Int): Boolean
 }
