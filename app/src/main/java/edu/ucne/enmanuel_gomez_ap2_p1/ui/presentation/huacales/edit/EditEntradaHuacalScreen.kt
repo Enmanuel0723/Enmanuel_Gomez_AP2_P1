@@ -138,8 +138,8 @@ private fun EditEntradaHuacalBody(
                     .fillMaxWidth()
                     .testTag("input_Precio")
             )
-            if (state.errorCantidad != null) Text(
-                state.errorCantidad,
+            if (state.errorPrecio != null) Text(
+                state.errorPrecio,
                 color = MaterialTheme.colorScheme.error
             )
             Spacer(Modifier.height(16.dp))
