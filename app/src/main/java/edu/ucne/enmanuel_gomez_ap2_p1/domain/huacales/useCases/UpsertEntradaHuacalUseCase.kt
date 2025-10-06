@@ -20,7 +20,7 @@ class UpsertEntradaHuacalUseCase @Inject constructor(
         if(!precioResult.isValid)
             return Result.failure(IllegalArgumentException(precioResult.error))
 
-        val fechaResult = validatePrecio(entrada.fecha)
+        val fechaResult = validateFecha(entrada.fecha)
         if(!fechaResult.isValid)
             return Result.failure(IllegalArgumentException(fechaResult.error))
 
