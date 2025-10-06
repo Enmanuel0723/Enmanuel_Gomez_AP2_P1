@@ -24,7 +24,7 @@ interface EntradaHuacalDao {
     suspend fun delete(jugador: EntradaHuacalEntity)
 
     @Upsert
-    suspend fun save(jugador: EntradaHuacalEntity)
+    suspend fun save(entrada: EntradaHuacalEntity)
 
     @Query("""
         delete from entrada_huacales
@@ -33,10 +33,18 @@ interface EntradaHuacalDao {
     suspend fun deleteById(id: Int)
 
     @Query("""
+        select * from entrada_huacales 
+        where nombreCliente = :nombres
+    """)
+    fun observeByNombres(nombres: String): Flow<List<EntradaHuacalEntity>>
+
+    @Query("""
         select exists(
             select 1 from entrada_huacales 
             where nombreCliente = :nombres
+            and entradaId != :id
         )
     """)
-    fun observeByNombres(nombres: String): Flow<List<EntradaHuacalEntity>>
+    suspend fun nombreClienteExist(nombres: String, id: Int): Boolean
+
 }

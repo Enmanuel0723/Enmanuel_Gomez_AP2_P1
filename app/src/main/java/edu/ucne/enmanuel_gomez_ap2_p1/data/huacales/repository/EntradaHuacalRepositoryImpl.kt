@@ -29,6 +29,9 @@ class EntradaHuacalRepositoryImpl @Inject constructor(
             }
         }
 
+    override suspend fun existeNombreCliente(nombres: String, id: Int): Boolean =
+        dao.nombreClienteExist(nombres, id)
+
     override suspend fun getEntradaHuacal(id: Int): EntradaHuacal? =
         dao.getById(id).toDomain()
 
