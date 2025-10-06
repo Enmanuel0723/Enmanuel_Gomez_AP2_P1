@@ -1,20 +1,20 @@
 package edu.ucne.enmanuel_gomez_ap2_p1.ui.presentation.huacales.edit
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.model.EntradaHuacal
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.DeleteEntradaHuacalUseCase
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.GetEntradaHuacalUseCase
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.UpsertEntradaHuacalUseCase
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.ValidateNombreClienteExistsUseCase
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import androidx.lifecycle.viewModelScope
-import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.model.EntradaHuacal
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.validateCantidad
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.validateFecha
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.validateNombreCliente
 import edu.ucne.enmanuel_gomez_ap2_p1.domain.huacales.useCases.validatePrecio
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
